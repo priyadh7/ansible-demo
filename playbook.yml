@@ -1,0 +1,14 @@
+- name: Simple Ansible Demo
+  hosts: local
+  gather_facts: false
+
+  tasks:
+    - name: Create a file using Ansible
+      file:
+        path: /tmp/ansible-demo.txt
+        state: touch
+
+    - name: Write text into the file
+      copy:
+        content: "Ansible is working successfully!"
+        dest: /tmp/ansible-demo.txt
